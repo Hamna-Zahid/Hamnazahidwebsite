@@ -1,15 +1,60 @@
 import type { Metadata } from "next";
+import portrait from "./portrait.png";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hamna Zahid — AI & Data Systems",
+  title: {
+    default: "Hamna Zahid",
+    template: "%s | Hamna Zahid"
+  },
   description:
-    "Hamna Zahid is an AI and data engineer working across data platforms, machine learning systems, cloud infrastructure and LLMOps.",
+    "Hire Hamna Zahid, an independent AI contractor and AI infrastructure engineer for production AI agents, LLMOps, MLOps, RAG and cloud ML systems.",
   metadataBase: new URL("https://hamnazahid.com"),
+  alternates: {
+    canonical: "/"
+  },
+  keywords: [
+    "Hamna Zahid",
+    "AI contractor",
+    "AI engineer for hire",
+    "AI consultant",
+    "AI infrastructure engineer",
+    "LLMOps consulting",
+    "MLOps consulting",
+    "production AI systems",
+    "AI agents",
+    "RAG systems"
+  ],
+  authors: [{ name: "Hamna Zahid", url: "https://hamnazahid.com" }],
+  creator: "Hamna Zahid",
+  publisher: "Hamna Zahid",
+  robots: {
+    index: true,
+    follow: true
+  },
   openGraph: {
-    title: "Hamna Zahid — AI & Data Systems",
-    description: "Building, measuring and understanding intelligent systems.",
-    type: "website"
+    title: "Hamna Zahid | AI Contractor & Infrastructure Engineer",
+    description:
+      "Independent AI engineering for production agents, LLMOps, MLOps, RAG and cloud infrastructure.",
+    type: "website",
+    url: "/",
+    siteName: "Hamna Zahid",
+    locale: "en_US",
+    images: [
+      {
+        url: portrait.src,
+        width: portrait.width,
+        height: portrait.height,
+        alt: "Hamna Zahid, AI infrastructure engineer"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hamna Zahid | AI Contractor & Infrastructure Engineer",
+    description:
+      "Independent AI engineering for production agents, LLMOps, MLOps, RAG and cloud infrastructure.",
+    images: [portrait.src]
   }
 };
 

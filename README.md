@@ -26,6 +26,7 @@ npm start
 2. Import the repository into Vercel.
 3. Keep the default Next.js build settings.
 4. Add `hamnazahid.com` in Vercel project settings and point the domain DNS records to Vercel.
+5. Verify the domain in Google Search Console and submit `https://hamnazahid.com/sitemap.xml` after deployment.
 
 ## Personalization checklist before publishing
 

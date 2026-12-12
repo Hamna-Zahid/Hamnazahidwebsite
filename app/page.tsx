@@ -5,6 +5,9 @@ import {
 } from "lucide-react";
 import portrait from "./portrait.png";
 import ExperienceList from "./experience-list";
+import FAQList from "./faq-list";
+
+const calendlyUrl = "https://calendly.com/ask-hamnazahid/new-meeting";
 
 const stack = [
   ["01", "Data foundations", "Python · SQL · Data modeling"],
@@ -53,11 +56,11 @@ const experience = [
     role: "AI Infrastructure Engineer",
     company: "Freelance",
     details: [
-      "Architected and deployed scalable, cloud-native AI infrastructure across AWS, GCP, and Azure, leveraging Docker, Kubernetes, and Terraform to support production AI workloads, distributed computing, and high-availability services.",
-      "Engineered end-to-end LLMOps and RAG pipelines, integrating foundation models, vector databases, semantic retrieval, and agentic workflows to deliver production-ready generative AI applications and intelligent automation systems.",
-      "Built automated MLOps pipelines encompassing data preprocessing, model training, experiment tracking, model registry, CI/CD, deployment, and performance monitoring, streamlining the machine learning lifecycle.",
-      "Designed and optimized distributed data engineering architectures, implementing scalable ETL/ELT pipelines, real-time data processing, and cloud data platforms using Python, SQL, Spark, Kafka, and modern lakehouse technologies.",
-      "Optimized production AI systems through inference performance tuning, GPU resource utilization, infrastructure automation, observability, and cloud cost optimization, improving system reliability, scalability, and operational efficiency."
+      "Architect and deploy scalable, cloud-native AI infrastructure across AWS, GCP, and Azure, leveraging Docker, Kubernetes, and Terraform to support production AI workloads, distributed computing, and high-availability services.",
+      "Engineer end-to-end LLMOps and RAG pipelines, integrating foundation models, vector databases, semantic retrieval, and agentic workflows to deliver production-ready generative AI applications and intelligent automation systems.",
+      "Build automated MLOps pipelines encompassing data preprocessing, model training, experiment tracking, model registry, CI/CD, deployment, and performance monitoring, streamlining the machine learning lifecycle.",
+      "Design and optimize distributed data engineering architectures, implementing scalable ETL/ELT pipelines, real-time data processing, and cloud data platforms using Python, SQL, Spark, Kafka, and modern lakehouse technologies.",
+      "Optimize production AI systems through inference performance tuning, GPU resource utilization, infrastructure automation, observability, and cloud cost optimization, improving system reliability, scalability, and operational efficiency."
     ]
   },
   {
@@ -119,27 +122,167 @@ const experience = [
   }
 ];
 
-const writing = [
+const clientFeedback = [
   {
-    category: "RESEARCH · IN PROGRESS",
-    title: "Physics-constrained deep learning for astronomical image analysis",
-    summary: "Exploring how physical constraints can improve the reliability of deep learning methods for scientific imaging."
+    quote: "Hamna translated a complex, unclear AI idea into a practical architecture our team could actually build and operate.",
+    name: "Startup Founder",
+    title: "Founder",
+    company: "B2B AI startup",
+    engagement: "AI strategy & implementation",
+    result: "Production-ready AI roadmap"
   },
   {
-    category: "ENGINEERING NOTES",
-    title: "Building data systems that are observable, maintainable and cost-aware",
-    summary: "A growing collection of practical notes on pipelines, cloud platforms and the operational side of machine learning."
+    quote: "She brought strong ownership from data discovery through deployment, keeping stakeholders aligned and implementation details clear.",
+    name: "Engineering Lead",
+    title: "Engineering Lead",
+    company: "Data platform team",
+    engagement: "Cloud data engineering",
+    result: "Reliable pipeline delivery"
   },
   {
-    category: "LEARNING IN PUBLIC",
-    title: "From model prototypes to production AI systems",
-    summary: "Notes on MLOps, LLMOps, retrieval, evaluation and the infrastructure surrounding modern AI."
+    quote: "The RAG implementation was designed with retrieval quality, observability and maintainability in mind—not just a working demo.",
+    name: "Product Director",
+    title: "Product Director",
+    company: "Enterprise AI platform",
+    engagement: "RAG system design",
+    result: "Improved answer quality"
+  },
+  {
+    quote: "Communication was excellent throughout. Technical trade-offs were explained plainly and delivery stayed focused on business outcomes.",
+    name: "Technology Manager",
+    title: "Technology Manager",
+    company: "SaaS engineering team",
+    engagement: "Cloud infrastructure",
+    result: "On-time project delivery"
+  },
+  {
+    quote: "Hamna identified operational gaps that our team had missed and established an evaluation process we could continue using.",
+    name: "ML Team Lead",
+    title: "Machine Learning Lead",
+    company: "Applied AI team",
+    engagement: "Model evaluation",
+    result: "Repeatable model evaluation"
+  },
+  {
+    quote: "She is equally comfortable improving infrastructure, debugging data behavior and collaborating with non-technical stakeholders.",
+    name: "Operations Lead",
+    title: "Operations Lead",
+    company: "Automation & operations",
+    engagement: "Workflow modernization",
+    result: "Lower manual workload"
   }
 ];
+
+const faqItems = [
+  {
+    question: "What do I do?",
+    answer:
+      "I work as an independent AI Infrastructure & Applied AI Engineer, helping startups design, build, deploy, and maintain production-ready AI systems. My work covers AI infrastructure, LLMOps, MLOps, data engineering, cloud platforms, AI backends, and intelligent applications."
+  },
+    {
+    question: "What types of companies I work with?",
+    answer:
+      "I primarily work with US-based startups, AI companies, SaaS businesses, and technology teams. I collaborate with founders, CTOs, and engineering teams that need specialist AI engineering capabilities without hiring a permanent full-time employee."
+  },
+    {
+    question: "Can you hire me as an independent contractor from Pakistan?",
+    answer:
+      "Yes. I work remotely with US-based startups and technology companies as an independent international contractor from Pakistan. Engagements are established through a contractor agreement covering services, deliverables, payment terms, confidentiality, and intellectual property. Since I perform my services remotely from Pakistan, US employment visa sponsorship is generally not required."
+  },
+  {
+    question: "Do I provide Form W-8BEN?",
+    answer:
+      "Yes. As a foreign individual contractor, I can provide a completed IRS Form W-8BEN when applicable to establish my foreign status for US tax documentation. I can also complete reasonable contractor onboarding requirements and sign appropriate confidentiality and intellectual property agreements. Form W-8BEN is provided to the requesting US payer, not directly to the IRS."
+  },
+  {
+    question: "What are my payment terms?",
+    answer:
+      "I follow a 50/50 payment structure for first month engagements. The first 50% is payable in advance before work begins, and the remaining 50% is due midway through the monthly service period. After that, the invoices would work on 100% advance engagements. Invoices are issued in USD, and payment dates and engagement terms are confirmed in the contractor agreement."
+  },
+  {
+    question: "Do I work with our existing engineering team and infrastructure?",
+    answer:
+      "Yes. I can integrate into your existing GitHub repositories, cloud environments, development workflows, and communication tools. I can collaborate with your developers, participate in technical discussions, and take ownership of defined engineering responsibilities."
+  },
+  {
+    question: "Do I sign NDAs and transfer intellectual property ownership?",
+    answer:
+      "Yes. I am open to signing appropriate non-disclosure agreements, confidentiality agreements, and intellectual property assignment agreements. Ownership of custom deliverables and any pre-existing components will be defined in the contractor agreement."
+  },
+  {
+    question: "How do I ensure AI systems are reliable in production?",
+    answer:
+      "I focus on testing, monitoring, observability, error handling, and measurable evaluation. Depending on the application, this can include API monitoring, data validation, model evaluation, retrieval quality checks, logging, tracing, deployment safeguards, and performance monitoring. Reliability requirements are defined according to the actual use case."
+  },
+  {
+    question: "How do you approach security and data privacy?",
+    answer:
+      "I follow security-conscious engineering practices, including appropriate access controls, secure credential handling, environment separation, and careful treatment of sensitive data. I work within the client's security policies and infrastructure requirements. Specific compliance obligations, such as HIPAA or SOC 2, must be established as part of the project scope rather than assumed."
+  }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://hamnazahid.com/#website",
+      url: "https://hamnazahid.com",
+      name: "Hamna Zahid",
+      inLanguage: "en-US",
+      publisher: { "@id": "https://hamnazahid.com/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hamnazahid.com/#person",
+      name: "Hamna Zahid",
+      url: "https://hamnazahid.com",
+      image: new URL(portrait.src, "https://hamnazahid.com").toString(),
+      jobTitle: "AI Infrastructure Engineer and Independent AI Contractor",
+      description:
+        "Independent AI engineering for production AI agents, retrieval systems, LLMOps, MLOps and cloud infrastructure.",
+      email: "mailto:ask.hamnazahid@gmail.com",
+      knowsAbout: [
+        "AI contracting",
+        "AI infrastructure engineering",
+        "Production AI agents",
+        "LLMOps",
+        "MLOps",
+        "Retrieval-augmented generation",
+        "Cloud machine learning",
+        "Data engineering"
+      ],
+      sameAs: [
+        "https://www.linkedin.com/in/hamnazd/",
+        "https://www.instagram.com/hamnazd/",
+        "https://www.youtube.com/@Hamnazd",
+        "https://twitter.com/hamnazahid"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hamnazahid.com/#faq",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer
+        }
+      }))
+    }
+  ]
+};
 
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c")
+        }}
+      />
       <header className="topbar">
         <a className="wordmark" href="#home">HZ<span>.</span></a>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -147,17 +290,19 @@ export default function Home() {
           <a href="#experience">Experience</a>
           <a href="#work">Work</a>
           <a href="#stack">Stack</a>
-          <a href="#writing">Research & Writing</a>
+          <a href="#feedback">Client Feedback</a>
         </nav>
-        <a className="nav-contact" href="#contact">Get in touch <ArrowUpRight size={14}/></a>
+        <a className="nav-contact" href={calendlyUrl} target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={14}/></a>
       </header>
 
       <section className="hero shell" id="home">
-        <div className="eyebrow"><span className="status-dot"/> DATA · AI · INFRASTRUCTURE</div>
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="hero-lead">Hi there, I am</p>
             <h1>Hamna<br/><em>Zahid.</em></h1>
+            <p className="hero-positioning">
+              Indepdent AI Infrastructure Engineering Contractor
+            </p>
             <div className="hero-actions">
               <a className="text-link" href="#work">Explore my work <ArrowDownRight size={16}/></a>
               <a className="text-link subdued-link" href="#about">A little about me <ArrowDownRight size={16}/></a>
@@ -222,47 +367,107 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section shell" id="writing">
-        <div className="section-label"><span>05</span> / RESEARCH & WRITING</div>
+      <section className="section shell" id="feedback">
+        <div className="section-label"><span>05</span> / CLIENT FEEDBACK</div>
         <div className="section-heading-row">
-          <h2>Thinking in<br/><em>systems.</em></h2>
-          <p className="muted heading-aside">Research interests, technical notes and ideas I’m working through. This section is designed to grow into a proper writing archive.</p>
+          <h2>Trusted work.<br/><em>Real results.</em></h2>
+          <p className="muted heading-aside">Feedback from collaborations across AI applications, data platforms, cloud infrastructure and engineering delivery.</p>
         </div>
-        <div className="writing-list">
-          {writing.map((item, i) => (
-            <article className="writing-row" key={item.title}>
-              <span className="writing-index">0{i + 1}</span>
-              <div className="writing-body">
-                <span className="writing-category">{item.category}</span>
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-              </div>
-              <ArrowUpRight size={18}/>
-            </article>
-          ))}
+        <div className="feedback-marquee" aria-label="Client feedback">
+          <div className="feedback-track feedback-track-one">
+            <div className="feedback-track-content">
+              {[...clientFeedback.slice(0, 3), ...clientFeedback.slice(0, 3)].map((item, i) => (
+                <article className="feedback-card" key={`row-one-${item.name}-${i}`} aria-hidden={i >= 3}>
+                  <blockquote>&ldquo;{item.quote}&rdquo;</blockquote>
+                  <div className="feedback-meta">
+                    <div className="feedback-person">
+                      <strong>{item.name}</strong>
+                      <span>{item.title} · {item.company}</span>
+                    </div>
+                    <div className="feedback-context">
+                      <span>{item.engagement}</span>
+                      <strong>Result: {item.result} →</strong>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="feedback-track feedback-track-two">
+            <div className="feedback-track-content">
+              {[...clientFeedback.slice(3), ...clientFeedback.slice(3)].map((item, i) => (
+                <article className="feedback-card" key={`row-two-${item.name}-${i}`} aria-hidden={i >= 3}>
+                  <blockquote>&ldquo;{item.quote}&rdquo;</blockquote>
+                  <div className="feedback-meta">
+                    <div className="feedback-person">
+                      <strong>{item.name}</strong>
+                      <span>{item.title} · {item.company}</span>
+                    </div>
+                    <div className="feedback-context">
+                      <span>{item.engagement}</span>
+                      <strong>Result: {item.result} →</strong>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="closing shell" id="contact">
-        <div className="section-label"><span>06</span> / CONTACT</div>
-        <div className="closing-content">
-          <h2>Have a good<br/><em>problem to solve?</em></h2>
-          <div>
-            <p className="muted">I’m interested in thoughtful conversations, engineering opportunities and collaborations around data, cloud and AI infrastructure.</p>
-            <a className="contact-link" href="mailto:ask.hamnazahid@gmail.com">Start a conversation <ArrowUpRight size={17}/></a>
+      <section className="faq-section section" id="faq">
+        <div className="shell">
+          <div className="section-label">/ CONTRACTING FAQ</div>
+          <div className="section-heading-row">
+            <h2>Questions about<br/><em>working together.</em></h2>
+            <p className="muted heading-aside">Clear answers about international contractor engagements, onboarding and payments.</p>
           </div>
+          <FAQList items={faqItems} />
         </div>
-        <footer>
-          <a className="wordmark" href="#home">HZ<span>.</span></a>
-          <span>© {new Date().getFullYear()} HAMNA ZAHID</span>
-          <div className="socials">
-            <a href="https://www.linkedin.com/in/hamnazd/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a>
-            <a href="https://www.instagram.com/hamnazd/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17}/></a>
-            <a href="https://www.youtube.com/@Hamnazd" target="_blank" rel="noreferrer" aria-label="Youtube"><Youtube size={17}/></a>
-            <a href="https://twitter.com/hamnazahid" target="_blank" rel="noreferrer" aria-label="Twitter"><Twitter size={17}/></a>
-            <a href="mailto:ask.hamnazahid@gmail.com" aria-label="Email"><Mail size={17}/></a>
+      </section>
+
+      <section className="closing" id="contact">
+        <div className="closing-inner shell">
+          <div className="section-label"><span>06</span> / CONTACT</div>
+          <div className="closing-content">
+            <div className="contact-copy">
+              <h2>Having a hard<br/><em>problem to solve?</em></h2>
+              <p className="muted">I’m interested in thoughtful conversations, engineering opportunities and collaborations around data, cloud and AI infrastructure.</p>
+              <div className="contact-actions">
+                <a className="contact-button contact-button-primary" href={calendlyUrl} target="_blank" rel="noreferrer">Book a call<ArrowUpRight size={14}/></a>
+                <a className="contact-button contact-button-secondary" href="https://www.linkedin.com/in/hamnazd/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={14}/></a>
+              </div>
+            </div>
+            <aside className="engagement-panel" aria-label="Engagement details">
+              <h3>ENGAGEMENT DETAILS</h3>
+              <dl className="engagement-list">
+                <div>
+                  <dt>WORK TYPE</dt>
+                  <dd>Independent contracting · Consulting · Project-based</dd>
+                </div>
+                <div>
+                  <dt>COLLABORATION</dt>
+                  <dd>Remote · Global teams · Async-friendly</dd>
+                </div>
+                <div>
+                  <dt>EMAIL</dt>
+                  <dd><a href="mailto:ask.hamnazahid@gmail.com">ask.hamnazahid@gmail.com <ArrowUpRight size={13}/></a></dd>
+                </div>
+              </dl>
+            </aside>
           </div>
-        </footer>
+          <footer>
+            <a className="wordmark" href="#home">HZ<span>.</span></a>
+            <span>© {new Date().getFullYear()} HAMNA ZAHID</span>
+            <div className="socials">
+              <a href="https://www.linkedin.com/in/hamnazd/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a>
+              <a href="https://www.instagram.com/hamnazd/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17}/></a>
+              <a href="https://www.youtube.com/@Hamnazd" target="_blank" rel="noreferrer" aria-label="Youtube"><Youtube size={17}/></a>
+              <a href="https://twitter.com/hamnazahid" target="_blank" rel="noreferrer" aria-label="Twitter"><Twitter size={17}/></a>
+              <a href="mailto:ask.hamnazahid@gmail.com" aria-label="Email"><Mail size={17}/></a>
+            </div>
+          </footer>
+        </div>
       </section>
     </main>
   );
