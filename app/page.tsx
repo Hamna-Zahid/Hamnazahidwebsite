@@ -1,54 +1,12 @@
 import Image from "next/image";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Instagram, Twitter, Youtube,
-  Menu, X, MoveUpRight
+  ArrowDownRight, ArrowUpRight, Linkedin, Mail, Instagram, Twitter, Youtube
 } from "lucide-react";
 import portrait from "./portrait.png";
 import ExperienceList from "./experience-list";
 import FAQList from "./faq-list";
 
 const calendlyUrl = "https://calendly.com/ask-hamnazahid/new-meeting";
-
-const stack = [
-  ["01", "Data foundations", "Python · SQL · Data modeling"],
-  ["02", "Pipelines & processing", "Spark · Airflow · Kafka · dbt"],
-  ["03", "Storage & platforms", "BigQuery · Snowflake · Databricks"],
-  ["04", "Cloud infrastructure", "AWS · GCP · Azure"],
-  ["05", "Machine learning", "PyTorch · Scikit-learn · Vertex AI"],
-  ["06", "LLM applications", "RAG · Vector search · Agentic workflows"],
-  ["07", "MLOps & LLMOps", "Deployment · Evaluation · Monitoring"],
-  ["08", "Reliability & observability", "Metrics · Logging · Cost control"]
-];
-
-const work = [
-  {
-    number: "01",
-    type: "DATA & CLOUD ENGINEERING",
-    name: "Production data platforms",
-    description:
-      "Designing dependable data workflows: ingestion, transformation, orchestration and analytics across cloud environments.",
-    tags: ["Python", "SQL", "Spark", "Airflow", "BigQuery"],
-    note: "Experience across client and internal delivery"
-  },
-  {
-    number: "02",
-    type: "MACHINE LEARNING",
-    name: "Applied machine learning systems",
-    description:
-      "Taking models beyond notebooks through practical experimentation, deployment workflows and measurable evaluation.",
-    tags: ["Python", "Scikit-learn", "Vertex AI", "AWS"],
-    note: "Model development · Deployment · Evaluation"
-  },
-  {
-    number: "03",
-    type: "AI INFRASTRUCTURE",
-    name: "LLMOps & retrieval systems",
-    description:
-      "Exploring the engineering behind useful AI applications: retrieval, vector databases, model serving, evaluation and operational reliability.",
-    tags: ["RAG", "pgvector", "Pinecone", "MLOps"],
-    note: "Active engineering focus"
-  }
-];
 
 const experience = [
   {
@@ -119,57 +77,6 @@ const experience = [
       "Automated SIM activation and follow-ups via auto-dialer/CRM integration, cutting manual workload by 70%.",
       "Maintained database integrity across daily system syncs, ensuring accurate real-time data for operational reporting."
     ]
-  }
-];
-
-const clientFeedback = [
-  {
-    quote: "Hamna translated a complex, unclear AI idea into a practical architecture our team could actually build and operate.",
-    name: "Startup Founder",
-    title: "Founder",
-    company: "B2B AI startup",
-    engagement: "AI strategy & implementation",
-    result: "Production-ready AI roadmap"
-  },
-  {
-    quote: "She brought strong ownership from data discovery through deployment, keeping stakeholders aligned and implementation details clear.",
-    name: "Engineering Lead",
-    title: "Engineering Lead",
-    company: "Data platform team",
-    engagement: "Cloud data engineering",
-    result: "Reliable pipeline delivery"
-  },
-  {
-    quote: "The RAG implementation was designed with retrieval quality, observability and maintainability in mind—not just a working demo.",
-    name: "Product Director",
-    title: "Product Director",
-    company: "Enterprise AI platform",
-    engagement: "RAG system design",
-    result: "Improved answer quality"
-  },
-  {
-    quote: "Communication was excellent throughout. Technical trade-offs were explained plainly and delivery stayed focused on business outcomes.",
-    name: "Technology Manager",
-    title: "Technology Manager",
-    company: "SaaS engineering team",
-    engagement: "Cloud infrastructure",
-    result: "On-time project delivery"
-  },
-  {
-    quote: "Hamna identified operational gaps that our team had missed and established an evaluation process we could continue using.",
-    name: "ML Team Lead",
-    title: "Machine Learning Lead",
-    company: "Applied AI team",
-    engagement: "Model evaluation",
-    result: "Repeatable model evaluation"
-  },
-  {
-    quote: "She is equally comfortable improving infrastructure, debugging data behavior and collaborating with non-technical stakeholders.",
-    name: "Operations Lead",
-    title: "Operations Lead",
-    company: "Automation & operations",
-    engagement: "Workflow modernization",
-    result: "Lower manual workload"
   }
 ];
 
@@ -287,10 +194,10 @@ export default function Home() {
         <a className="wordmark" href="#home">HZ<span>.</span></a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#about">About</a>
+          <a href="#services">Services</a>
           <a href="#experience">Experience</a>
-          <a href="#work">Work</a>
-          <a href="#stack">Stack</a>
           <a href="#feedback">Client Feedback</a>
+          <a href="#contact">Contact</a>
         </nav>
         <a className="nav-contact" href={calendlyUrl} target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={14}/></a>
       </header>
@@ -301,10 +208,10 @@ export default function Home() {
             <p className="hero-lead">Hi there, I am</p>
             <h1>Hamna<br/><em>Zahid.</em></h1>
             <p className="hero-positioning">
-              Indepdent AI Infrastructure Engineering Contractor
+              Independent AI Infrastructure Engineering Contractor
             </p>
             <div className="hero-actions">
-              <a className="text-link" href="#work">Explore my work <ArrowDownRight size={16}/></a>
+              <a className="text-link" href="#services">Explore services <ArrowDownRight size={16}/></a>
               <a className="text-link subdued-link" href="#about">A little about me <ArrowDownRight size={16}/></a>
             </div>
           </div>
@@ -337,6 +244,8 @@ export default function Home() {
         </div>
       </section>
 
+      
+
       <section className="experience-section section" id="experience">
         <div className="shell">
           <div className="section-label">/EXPERIENCE</div>
@@ -347,74 +256,35 @@ export default function Home() {
           <ExperienceList experiences={experience} />
         </div>
       </section>
+<section className="services-section section" id="services">
+        <div className="shell">
+          <div className="section-label">/ WHAT I MAINTAIN</div>
+          <div className="services-offer-grid">
+            <div className="offer-copy">
+              <h2>When consider<br/><em>hiring me?</em></h2>
+              <ul className="offer-list">
+                <li>You don’t know how to improve your LLM products systematically.</li>
+                <li>Your LLMs need to be cheaper or faster.</li>
+                <li>You are overwhelmed by tools &amp; frameworks.</li>
+                <li>You feel lost on what to prioritize and what experiments to run.</li>
+                <li>You need outside expertise to evaluate your needs and vet potential talent.</li>
+              </ul>
+            </div>
+            <aside className="retainer-panel">
+              <span>ONGOING ENGAGEMENT</span>
+              <p className="retainer-price">$5,000–$10,000</p>
+              <p className="retainer-period">per month</p>
+              <p className="retainer-note">Month-to-month · 30 days' notice</p>
+              <p className="retainer-boundary">Ongoing ownership of your existing production AI infrastructure. I monitor, maintain, troubleshoot, and improve reliability, cost, quality, deployments, upgrades, and documentation.</p>
+              <div className="retainer-actions">
+                <a className="retainer-button retainer-button-primary" href={calendlyUrl} target="_blank" rel="noreferrer">Book a meeting <ArrowUpRight size={14}/></a>
+                <a className="retainer-button retainer-button-secondary" href="mailto:ask.hamnazahid@gmail.com">Contact me: ask.hamnazahid@gmail.com <Mail size={14}/></a>
+              </div>
+            </aside>
+          </div>
 
-      <section className="section shell" id="work">
-        <div className="section-label"><span>03</span> / SELECTED WORK</div>
-        <div className="section-heading-row">
-          <h2>Built around<br/><em>real problems.</em></h2>
-          <p className="muted heading-aside">A selection of engineering areas and project work. Public case studies and repositories will be linked here as they are prepared.</p>
-        </div>
-        <div className="work-grid">
-          {work.map((item) => (
-            <article className="work-card" key={item.number}>
-              <div className="card-top"><span>{item.number} / {item.type}</span><ArrowUpRight size={18}/></div>
-              <h3>{item.name}</h3>
-              <p>{item.description}</p>
-              <div className="tag-list">{item.tags.map(t => <span key={t}>{t}</span>)}</div>
-              <div className="card-note">{item.note}</div>
-            </article>
-          ))}
         </div>
       </section>
-
-      <section className="section shell" id="feedback">
-        <div className="section-label"><span>05</span> / CLIENT FEEDBACK</div>
-        <div className="section-heading-row">
-          <h2>Trusted work.<br/><em>Real results.</em></h2>
-          <p className="muted heading-aside">Feedback from collaborations across AI applications, data platforms, cloud infrastructure and engineering delivery.</p>
-        </div>
-        <div className="feedback-marquee" aria-label="Client feedback">
-          <div className="feedback-track feedback-track-one">
-            <div className="feedback-track-content">
-              {[...clientFeedback.slice(0, 3), ...clientFeedback.slice(0, 3)].map((item, i) => (
-                <article className="feedback-card" key={`row-one-${item.name}-${i}`} aria-hidden={i >= 3}>
-                  <blockquote>&ldquo;{item.quote}&rdquo;</blockquote>
-                  <div className="feedback-meta">
-                    <div className="feedback-person">
-                      <strong>{item.name}</strong>
-                      <span>{item.title} · {item.company}</span>
-                    </div>
-                    <div className="feedback-context">
-                      <span>{item.engagement}</span>
-                      <strong>Result: {item.result} →</strong>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-          <div className="feedback-track feedback-track-two">
-            <div className="feedback-track-content">
-              {[...clientFeedback.slice(3), ...clientFeedback.slice(3)].map((item, i) => (
-                <article className="feedback-card" key={`row-two-${item.name}-${i}`} aria-hidden={i >= 3}>
-                  <blockquote>&ldquo;{item.quote}&rdquo;</blockquote>
-                  <div className="feedback-meta">
-                    <div className="feedback-person">
-                      <strong>{item.name}</strong>
-                      <span>{item.title} · {item.company}</span>
-                    </div>
-                    <div className="feedback-context">
-                      <span>{item.engagement}</span>
-                      <strong>Result: {item.result} →</strong>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="faq-section section" id="faq">
         <div className="shell">
           <div className="section-label">/ CONTRACTING FAQ</div>
@@ -463,7 +333,7 @@ export default function Home() {
               <a href="https://www.linkedin.com/in/hamnazd/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a>
               <a href="https://www.instagram.com/hamnazd/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17}/></a>
               <a href="https://www.youtube.com/@Hamnazd" target="_blank" rel="noreferrer" aria-label="Youtube"><Youtube size={17}/></a>
-              <a href="https://twitter.com/hamnazahid" target="_blank" rel="noreferrer" aria-label="Twitter"><Twitter size={17}/></a>
+              <a href="https://x.com/Hamnazd" target="_blank" rel="noreferrer" aria-label="Twitter"><Twitter size={17}/></a>
               <a href="mailto:ask.hamnazahid@gmail.com" aria-label="Email"><Mail size={17}/></a>
             </div>
           </footer>
