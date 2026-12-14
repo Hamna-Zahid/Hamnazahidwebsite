@@ -196,7 +196,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#experience">Experience</a>
-          <a href="#feedback">Client Feedback</a>
+          <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </nav>
         <a className="nav-contact" href={calendlyUrl} target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={14}/></a>
@@ -272,7 +272,7 @@ export default function Home() {
             </div>
             <aside className="retainer-panel">
               <span>ONGOING ENGAGEMENT</span>
-              <p className="retainer-price">$5,000–$10,000</p>
+              <p className="retainer-price"> Starting $3,000+</p>
               <p className="retainer-period">per month</p>
               <p className="retainer-note">Month-to-month · 30 days' notice</p>
               <p className="retainer-boundary">Ongoing ownership of your existing production AI infrastructure. I monitor, maintain, troubleshoot, and improve reliability, cost, quality, deployments, upgrades, and documentation.</p>
