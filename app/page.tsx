@@ -198,6 +198,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#experience">Experience</a>
+          <a href="/guides/ai-infrastructure-for-startups">AI Infra Guide</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -228,7 +229,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-bottom">
-          <span>BASED IN PAKISTAN · WORKING GLOBALLY</span>
+          <span>BASED IN PAKISTAN · PKT (UTC+5) · REMOTE-FIRST · US/EU/UK HOURS</span>
           <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
@@ -284,6 +285,18 @@ export default function Home() {
             </aside>
           </div>
 
+        </div>
+      </section>
+      <section className="guide-promo section">
+        <div className="shell">
+          <div className="section-label">/ THE AI INFRA GUIDE</div>
+          <div className="guide-promo-grid">
+            <div>
+              <h2>The production AI<br/><em>field guide.</em></h2>
+              <p>Architecture, LLM cost control, RAG, monitoring and hiring decisions for startup engineering teams.</p>
+            </div>
+            <a className="text-link" href="/guides/ai-infrastructure-for-startups">Explore the AI Infra Guide <ArrowUpRight size={15}/></a>
+          </div>
         </div>
       </section>
       <section className="faq-section section" id="faq">

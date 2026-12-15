@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hamna Zahid",
+    default: "Hamna Zahid – AI Infrastructure Engineer",
     template: "%s | Hamna Zahid"
   },
   description:
