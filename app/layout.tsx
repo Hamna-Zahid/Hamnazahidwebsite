@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/"
   },
+  verification: {
+    google: "10ALDyzcFSB20CQ3HhOpA8Uktu8nQL70o9jHnuSHjpU"
+  },
   keywords: [
     "Hamna Zahid",
     "AI contractor",
