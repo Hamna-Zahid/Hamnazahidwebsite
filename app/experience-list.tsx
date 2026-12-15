@@ -22,7 +22,7 @@ export default function ExperienceList({
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   return (
-    <div className="experience-list">
+    <div className="experience-list" data-reveal>
       {experiences.map((item, index) => {
         if ("positions" in item) {
           return (

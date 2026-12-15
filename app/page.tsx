@@ -5,6 +5,7 @@ import {
 import portrait from "./portrait.png";
 import ExperienceList from "./experience-list";
 import FAQList from "./faq-list";
+import ScrollEffects from "./scroll-effects";
 
 const calendlyUrl = "https://calendly.com/ask-hamnazahid/new-meeting";
 
@@ -184,6 +185,7 @@ const structuredData = {
 export default function Home() {
   return (
     <main>
+      <ScrollEffects />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -208,7 +210,7 @@ export default function Home() {
             <p className="hero-lead">Hi there, I am</p>
             <h1>Hamna<br/><em>Zahid.</em></h1>
             <p className="hero-positioning">
-              Independent AI Infrastructure Engineering Contractor
+              Applied AI & Infrastructure Engineering Specialist
             </p>
             <div className="hero-actions">
               <a className="text-link" href="#services">Explore services <ArrowDownRight size={16}/></a>
@@ -239,7 +241,6 @@ export default function Home() {
             <p>I’m an AI Infrastructure Engineer specialized in platform engineering, production infrastructure & deployment, ML/LLMOps, inference and reliability engineering.  </p>
             <p>With background in Data Science, I have spent last 4 years working with AI product development, agentic workflows, harness engineering, and fulfilling the gap between ML experimentation and production.</p>
             <p>Right now, I’m going deeper into AI infrastructure, MLOps and LLMOps: building a stronger engineering foundation for reliable AI systems.</p>
-            <a className="text-link" href="#experience">More about my experience <ArrowUpRight size={15}/></a>
           </div>
         </div>
       </section>
@@ -262,7 +263,7 @@ export default function Home() {
           <div className="services-offer-grid">
             <div className="offer-copy">
               <h2>When consider<br/><em>hiring me?</em></h2>
-              <ul className="offer-list">
+              <ul className="offer-list" data-reveal>
                 <li>You don’t know how to improve your LLM products systematically.</li>
                 <li>Your LLMs need to be cheaper or faster.</li>
                 <li>You are overwhelmed by tools &amp; frameworks.</li>

@@ -9,6 +9,7 @@
   --mono: 'DM Mono', monospace;
   --sans: 'DM Sans', sans-serif;
   --serif: 'Playfair Display', Georgia, serif;
+  --hero-scroll: 0;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -301,6 +302,111 @@ footer > span { color: var(--muted); font-size: 9px; }
 .closing footer > span { color: #929a91; }
 .closing .socials { color: #aab1a9; }
 .closing .socials a:hover { color: var(--paper); }
+
+.hero,
+.section,
+.closing {
+  --reveal-distance: 28px;
+}
+
+.hero.is-visible .hero-copy {
+  animation: reveal-up .85s cubic-bezier(.22, .75, .25, 1) both;
+}
+
+.hero.is-visible .hero-portrait {
+  animation: reveal-scale .95s cubic-bezier(.22, .75, .25, 1) .12s both;
+}
+
+.hero.is-visible .hero-bottom {
+  animation: reveal-fade .7s ease .55s both;
+}
+
+.hero-portrait {
+  transition: transform .12s linear;
+}
+
+.hero-portrait img {
+  transform: translateY(calc(var(--hero-scroll) * -10px));
+  transition: transform .12s linear;
+}
+
+.section,
+.closing {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity .75s cubic-bezier(.22, .75, .25, 1),
+    transform .75s cubic-bezier(.22, .75, .25, 1);
+}
+
+.section.is-visible,
+.closing.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section.is-visible .section-label,
+.closing.is-visible .section-label {
+  animation: reveal-up .55s cubic-bezier(.22, .75, .25, 1) both;
+}
+
+.section.is-visible .section-heading-row,
+.section.is-visible .philosophy-content,
+.section.is-visible .services-offer-grid,
+.closing.is-visible .closing-content {
+  animation: reveal-up .75s cubic-bezier(.22, .75, .25, 1) .08s both;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity .65s cubic-bezier(.22, .75, .25, 1),
+    transform .65s cubic-bezier(.22, .75, .25, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-list.is-visible .experience-row,
+.faq-list.is-visible .faq-item,
+.work-grid.is-visible .work-card,
+.offer-list.is-visible li {
+  animation: reveal-up .62s cubic-bezier(.22, .75, .25, 1) both;
+}
+
+.experience-list.is-visible .experience-row:nth-child(2),
+.faq-list.is-visible .faq-item:nth-child(2),
+.work-grid.is-visible .work-card:nth-child(2),
+.offer-list.is-visible li:nth-child(2) { animation-delay: .06s; }
+.experience-list.is-visible .experience-row:nth-child(3),
+.faq-list.is-visible .faq-item:nth-child(3),
+.work-grid.is-visible .work-card:nth-child(3),
+.offer-list.is-visible li:nth-child(3) { animation-delay: .12s; }
+.experience-list.is-visible .experience-row:nth-child(4),
+.faq-list.is-visible .faq-item:nth-child(4),
+.offer-list.is-visible li:nth-child(4) { animation-delay: .18s; }
+.experience-list.is-visible .experience-row:nth-child(5),
+.faq-list.is-visible .faq-item:nth-child(5),
+.offer-list.is-visible li:nth-child(5) { animation-delay: .24s; }
+.faq-list.is-visible .faq-item:nth-child(n+6) { animation-delay: .28s; }
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0; transform: translateY(18px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
 @media (max-width: 760px) {
   .shell { width: min(100% - 40px, 560px); }

@@ -13,7 +13,7 @@ export default function FAQList({ items }: { items: FAQItem[] }) {
   const [pinnedQuestion, setPinnedQuestion] = useState<string | null>(null);
 
   return (
-    <div className="faq-list">
+    <div className="faq-list" data-reveal>
       {items.map((item, index) => {
         const isOpen =
           hoveredQuestion === item.question || pinnedQuestion === item.question;
