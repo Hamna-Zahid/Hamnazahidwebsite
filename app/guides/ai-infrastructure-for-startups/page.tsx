@@ -24,6 +24,17 @@ const articles = [
 export default function GuideHubPage() {
   return (
     <main>
+      <header className="topbar">
+        <Link className="wordmark" href="/">HZ<span>.</span></Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <Link href="/#about">About</Link>
+          <Link href="/#services">Services</Link>
+          <Link href="/#experience">Experience</Link>
+          <Link href="/guides/ai-infrastructure-for-startups">AI Infra Guide</Link>
+          <Link href="/#contact">Contact</Link>
+        </nav>
+        <Link className="nav-contact" href="/#contact">Get in touch <ArrowUpRight size={14}/></Link>
+      </header>
       <section className="expertise-hero shell">
         <Link className="expertise-back" href="/">← Home</Link>
         <div className="section-label"><span>/</span> THE AI INFRA GUIDE</div>
@@ -39,6 +50,23 @@ export default function GuideHubPage() {
             <p>Production AI infrastructure is the set of architecture, delivery and operating decisions that keep an application correct, fast, observable and affordable after launch.</p>
             <p>Start by measuring real workloads. Then separate your system into ingestion, retrieval, orchestration, model serving and monitoring. Optimize the bottleneck that is actually limiting the product.</p>
           </div>
+        </div>
+      </section>
+      <section className="guide-start section shell">
+        <div className="expertise-section-heading">
+          <div className="section-label"><span>01</span> / START HERE</div>
+          <h2>Five layers of a<br/><em>production AI system.</em></h2>
+        </div>
+        <div className="infra-layers" aria-label="AI infrastructure architecture layers">
+          <div><span>01</span><strong>Ingestion</strong><p>Sources, validation, chunking and metadata.</p></div>
+          <div><span>02</span><strong>Retrieval</strong><p>Indexing, vectors, hybrid search and reranking.</p></div>
+          <div><span>03</span><strong>Orchestration</strong><p>Prompts, tools, workflows, retries and policies.</p></div>
+          <div><span>04</span><strong>Serving</strong><p>APIs, model routing, inference and GPU capacity.</p></div>
+          <div><span>05</span><strong>Operations</strong><p>Evals, traces, logs, alerts and cost controls.</p></div>
+        </div>
+        <div className="guide-actions">
+          <Link className="contact-button contact-button-primary" href="/guides/how-ai-infrastructure-is-designed">Read: How AI infrastructure is designed <ArrowUpRight size={14}/></Link>
+          <Link className="text-link" href="/guides/ai-infrastructure-maintenance-checklist">Open the maintenance checklist <ArrowUpRight size={14}/></Link>
         </div>
       </section>
       <section className="expertise-section section shell">

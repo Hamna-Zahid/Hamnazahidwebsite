@@ -285,7 +285,7 @@ export default function Home() {
             </aside>
           </div>
 
-        </div>
+        </div>    
       </section>
       <section className="guide-promo section">
         <div className="shell">
