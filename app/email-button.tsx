@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export default function EmailButton({ className = "nav-btn nav-btn-outline" }: { className?: string }) {
+export default function EmailButton({
+  className = "nav-btn nav-btn-solid",
+  label = "EMAIL"
+}: {
+  className?: string;
+  label?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -23,7 +29,7 @@ export default function EmailButton({ className = "nav-btn nav-btn-outline" }: {
       title="Copy ask.hamnazahid@gmail.com"
       aria-live="polite"
     >
-      {copied ? "COPIED ✓" : "EMAIL"}
+      {copied ? "COPIED ✓" : label}
     </button>
   );
 }
