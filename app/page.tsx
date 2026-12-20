@@ -314,7 +314,7 @@ export default function Home() {
             </div>
 
             <h1>
-              Fractional AI <em>Engineering</em>
+              Fractional AI <em>Engineer</em>
             </h1>
             <p className="hero-subtitle">
               Experienced in Agent Fleets, Custom Models &amp; Production Infrastructure
