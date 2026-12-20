@@ -18,7 +18,7 @@ export default function ExperienceList({
 }: {
   experiences: Experience[];
 }) {
-  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [activeKey, setActiveKey] = useState<string | null>("0");
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   return (

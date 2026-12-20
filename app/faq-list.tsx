@@ -10,7 +10,9 @@ type FAQItem = {
 
 export default function FAQList({ items }: { items: FAQItem[] }) {
   const [hoveredQuestion, setHoveredQuestion] = useState<string | null>(null);
-  const [pinnedQuestion, setPinnedQuestion] = useState<string | null>(null);
+  const [pinnedQuestion, setPinnedQuestion] = useState<string | null>(
+  items[0]?.question ?? null
+);
 
   return (
     <div className="faq-list" data-reveal>

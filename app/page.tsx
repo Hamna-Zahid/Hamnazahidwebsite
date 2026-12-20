@@ -1,39 +1,137 @@
 import Image from "next/image";
+import Link from "next/link";
+import EmailButton from "./email-button";
 import {
-  ArrowDownRight, ArrowUpRight, Linkedin, Mail, Instagram, Twitter, Youtube
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Compass,
+  Instagram,
+  Layers,
+  Linkedin,
+  Mail,
+  ShieldCheck,
+  Twitter,
+  Youtube
 } from "lucide-react";
 import portrait from "./portrait.png";
 import ExperienceList from "./experience-list";
 import FAQList from "./faq-list";
-import ScrollEffects from "./scroll-effects";
 
 const calendlyUrl = "https://calendly.com/ask-hamnazahid/new-meeting";
 
-const experience = [
+const services = [
   {
-    period: "Dec 2026 — PRESENT",
-    role: "AI Infrastructure Engineer",
-    company: "Freelance",
-    details: [
-      "Architect and deploy scalable, cloud-native AI infrastructure across AWS, GCP, and Azure, leveraging Docker, Kubernetes, and Terraform to support production AI workloads, distributed computing, and high-availability services.",
-      "Engineer end-to-end LLMOps and RAG pipelines, integrating foundation models, vector databases, semantic retrieval, and agentic workflows to deliver production-ready generative AI applications and intelligent automation systems.",
-      "Build automated MLOps pipelines encompassing data preprocessing, model training, experiment tracking, model registry, CI/CD, deployment, and performance monitoring, streamlining the machine learning lifecycle.",
-      "Design and optimize distributed data engineering architectures, implementing scalable ETL/ELT pipelines, real-time data processing, and cloud data platforms using Python, SQL, Spark, Kafka, and modern lakehouse technologies.",
-      "Optimize production AI systems through inference performance tuning, GPU resource utilization, infrastructure automation, observability, and cloud cost optimization, improving system reliability, scalability, and operational efficiency."
+    badge: "Plan 01 · Build",
+    title: "Build the Agent Fleet",
+    cadence: "Project-based · Fixed price or milestones",
+    summary:
+      "Take a new multi-agent system from architecture to cloud production with isolated runtimes, durable state, and clear delivery milestones.",
+    cta: "Scope a Build",
+    points: [
+      "Multi-agent mesh via MCP (tools) & A2A (delegation)",
+      "Cloud deployment (AgentCore, Cloudflare, Vertex, or EKS)",
+      "Isolated Firecracker microVM sandboxes & secret gateways",
+      "Durable execution (Temporal / Restate) for crash recovery",
+      "Per-agent identity, guardrails & trajectory evaluations",
+      "Terraform IaC, CI/CD & clean team handover"
     ]
   },
   {
-    period: "AUG 2025 — Dec 2026",
+    badge: "Plan 02 · Manage",
+    title: "Manage the AI Fleet",
+    cadence: "Monthly retainer · Operations & reliability",
+    summary:
+      "Ongoing operations and reliability stewardship for live cloud agent fleets—keeping latency low, upgrades safe, and production calm.",
+    cta: "Start a Retainer",
+    points: [
+      "Continuous stewardship for live cloud agent fleets",
+      "OpenTelemetry tracing, alerts & anomaly detection",
+      "Incident triage, loop fixes & quarantine kill-switches",
+      "Safe MCP, runtime & model upgrades with eval checks",
+      "Latency, cold-start & tiered compute optimization",
+      "Scheduled reviews & async Slack / GitHub support"
+    ]
+  },
+  {
+    badge: "Plan 03 · Fractional",
+    title: "Fractional AI Engineer",
+    cadence: "Monthly embedded partner · Build + Manage",
+    summary:
+      "Embed a senior AI engineer directly inside your startup team to continuously build your AI product and manage its production fleet.",
+    cta: "Hire Fractionally",
+    points: [
+      "Embedded product engineering (Build + Manage combined)",
+      "Ship new agent capabilities & custom models every sprint",
+      "End-to-end architecture across agents, voice & serving",
+      "Full production ownership, evals & cloud reliability",
+      "Direct Slack, GitHub PRs & sprint planning overlap",
+      "Month-to-month flexibility without full-time overhead"
+    ]
+  }
+];
+const processSteps = [
+  {
+    step: "01 / DISCOVERY",
+    title: "Architecture & Alignment",
+    description:
+      "We start with a focused strategy call to review where your AI agents, models, or retrieval pipelines sit today—identifying reliability bottlenecks, hidden latency, and unclear boundaries."
+  },
+  {
+    step: "02 / STABILIZATION",
+    title: "Audit & Production Foundation",
+    description:
+      "I embed directly inside your GitHub repositories and cloud stack to establish evaluation baselines, fix fragile orchestration or retrieval paths, and automate deployment hygiene."
+  },
+  {
+    step: "03 / OWNERSHIP",
+    title: "Ongoing Fractional Stewardship",
+    description:
+      "Month-to-month senior engineering leadership: shipping new AI capabilities, upgrading models safely against golden test sets, and keeping production calm as your product scales."
+  }
+];
+
+const trustPillars = [
+  {
+    icon: Compass,
+    title: "Judgment Over Hype",
+    subtitle:
+      "Thoughtful architectural choices built around what actually holds up in production—not fragile demo stacks."
+  },
+  {
+    icon: Layers,
+    title: "Full-Stack Ownership",
+    subtitle:
+      "One senior partner who understands data pipelines, vector retrieval, GPU serving, and agent orchestration together."
+  },
+  {
+    icon: ShieldCheck,
+    title: "Seamless Integration",
+    subtitle:
+      "Works directly inside your Slack, GitHub, and cloud environments with US, UK, and European overlap."
+  }
+];
+
+const experience = [
+  {
+    period: "DEC 2026 — PRESENT",
+    role: "Fractional AI & Infrastructure Engineer",
+    company: "Independent Contractor",
+    details: [
+      "Partner with founders and engineering leaders on a fractional basis to architect, stabilize, and steward production AI agent fleets, custom models, and cloud infrastructure.",
+      "Establish clear architectural boundaries across retrieval, orchestration, model serving, and evaluation—replacing reactive firefighting with steady reliability.",
+      "Guide teams through model routing, inference tuning, and observability so AI products remain coherent and sustainable as usage grows."
+    ]
+  },
+  {
+    period: "AUG 2025 — DEC 2026",
     role: "Applied AI Engineer",
     company: "Datricx",
     details: [
-      "Owned the roadmap and delivery of production AI agents and agentic workflow pipelines (n8n, LangGraph), translating business problems into sequenced releases with multi-step LLM tool-use, structured outputs, error handling, retries, and observability, cutting manual ops overhead by over 70%.",
-      "Defined model-specific requirements for real-time voice AI and GPU-backed serving pipelines (vLLM, Triton Inference Server, Whisper, Groq), setting target latency, throughput and cost-per-request thresholds and driving continuous batching, quantization, and VAD optimization to bring average response latency under 800ms.",
-      "Specified and shipped RAG pipelines with pgvector semantic search, hybrid retrieval, and reranking, defining retrieval quality criteria that improved document Q&A accuracy by ~40% over baseline keyword retrieval.",
-      "Owned the evaluation framework for generative AI features, building offline metrics, golden test sets and prompt regression testing that caught failure modes pre-deployment and reduced prompt-related production incidents.",
-      "Partnered with platform and infrastructure teams to run core ML platform infrastructure on Kubernetes (EKS) and Terraform, holding high availability, autoscaling, and standardized CI/CD deployment workflows across production models.",
-      "Built internal developer tooling, SDKs, and automated evaluation/benchmarking CLI harnesses that accelerated ML engineer experimentation, model onboarding, and pre-deployment regression testing.",
-      "Participated in 24/7 production on-call rotations with Prometheus, Grafana, and OpenTelemetry observability, monitoring model drift, latency and availability against strict SLAs and managing incidents to resolution."
+      "Owned the architecture and delivery of production AI agents and multi-step workflow pipelines (LangGraph, n8n) with structured outputs, bounded retries, and tracing.",
+      "Led real-time voice AI and GPU-backed serving efforts across vLLM, Triton Inference Server, Whisper, and Groq using continuous batching, quantization, and VAD tuning.",
+      "Designed hybrid retrieval pipelines with pgvector and reranking alongside offline evaluation harnesses and golden test sets to prevent silent prompt regressions.",
+      "Stewarded core ML workloads on Kubernetes (EKS) and Terraform with OpenTelemetry, Prometheus, and Grafana observability."
     ]
   },
   {
@@ -41,11 +139,9 @@ const experience = [
     role: "Data Engineer",
     company: "SilverTech Limited",
     details: [
-      "Led cross-functional delivery of ETL/ELT pipelines (Airflow, dbt, SQL) on AWS and GCP through agile sprints, improving data availability to 99.8% and reducing pipeline failure rate by 35% through quality monitoring and alerting.",
-      "Architected distributed model serving and streaming data frameworks on GCP (BigQuery, Dataflow, GKE) and AWS (S3, Kinesis, ECS) using gRPC and Ray, cutting processing and inference time by ~50% through partitioning and parallelization.",
-      "Introduced schema management and data quality systems that reduced cross-team debugging time and improved SLA compliance across 10+ production pipelines.",
-      "Modernized the centralized feature store (Feast, Redis, Delta Lake) for low-latency online/offline feature serving, reducing feature engineering and deployment lead times from days to hours.",
-      "Led platform standardization and containerization efforts across 10+ production services, establishing unified Helm charts, schema registries, and automated incident runbooks."
+      "Led cross-functional delivery of resilient data pipelines (Airflow, dbt, SQL) across AWS and GCP with clear data ownership and recovery standards.",
+      "Architected distributed model serving and streaming workflows on GCP (BigQuery, Dataflow, GKE) and AWS (S3, Kinesis, ECS) using gRPC and Ray.",
+      "Modernized centralized feature serving with Feast, Redis, and Delta Lake while standardizing containerization and operational runbooks across production services."
     ]
   },
   {
@@ -55,17 +151,15 @@ const experience = [
         period: "JUN 2021 — JAN 2022",
         role: "Software Engineer",
         details: [
-         "Developed and maintained software features for client projects.",
-          "Contributed to analytics and cloud services work.",
-          "Helped improve infrastructure efficiency and reliability."
+          "Developed and maintained production software features across client engagements.",
+          "Contributed to analytics pipelines and cloud services reliability."
         ]
       },
       {
         period: "JAN 2022 — JAN 2023",
         role: "Software Engineer Intern",
         details: [
-          "Supported software development and testing across project tasks.",
-          "Collaborated with the team to maintain and improve application functionality."
+          "Supported software engineering, testing, and application maintenance across core product tasks."
         ]
       }
     ]
@@ -75,57 +169,47 @@ const experience = [
     role: "Data Administrator",
     company: "Zong Franchise",
     details: [
-      "Automated SIM activation and follow-ups via auto-dialer/CRM integration, cutting manual workload by 70%.",
-      "Maintained database integrity across daily system syncs, ensuring accurate real-time data for operational reporting."
+      "Automated operational activation workflows through CRM and auto-dialer integrations.",
+      "Maintained database integrity across daily synchronizations and reporting."
     ]
   }
 ];
 
 const faqItems = [
   {
-    question: "What do I do?",
+    question: "How does a fractional engagement work?",
     answer:
-      "I work as an independent AI Infrastructure & Applied AI Engineer, helping startups design, build, deploy, and maintain production-ready AI systems. My work covers AI infrastructure, LLMOps, MLOps, data engineering, cloud platforms, AI backends, and intelligent applications."
-  },
-    {
-    question: "What types of companies I work with?",
-    answer:
-      "I primarily work with US-based startups, AI companies, SaaS businesses, and technology teams. I collaborate with founders, CTOs, and engineering teams that need specialist AI engineering capabilities without hiring a permanent full-time employee."
-  },
-    {
-    question: "Can you hire me as an independent contractor from Pakistan?",
-    answer:
-      "Yes. I work remotely with US-based startups and technology companies as an independent international contractor from Pakistan. Engagements are established through a contractor agreement covering services, deliverables, payment terms, confidentiality, and intellectual property. Since I perform my services remotely from Pakistan, US employment visa sponsorship is generally not required."
+      "I join your team as an embedded senior AI and infrastructure partner on a month-to-month basis—helping you design, ship, and steward production agent fleets, custom models, and the cloud foundations underneath them."
   },
   {
-    question: "Do I provide Form W-8BEN?",
+    question: "Who do you typically partner with?",
     answer:
-      "Yes. As a foreign individual contractor, I can provide a completed IRS Form W-8BEN when applicable to establish my foreign status for US tax documentation. I can also complete reasonable contractor onboarding requirements and sign appropriate confidentiality and intellectual property agreements. Form W-8BEN is provided to the requesting US payer, not directly to the IRS."
+      "I work closely with founders, CTOs, and product engineering teams across the US, UK, and Europe who want experienced hands-on stewardship for live AI systems without waiting months for a full-time executive hire."
   },
   {
-    question: "What are my payment terms?",
+    question: "Can we work together internationally from Pakistan?",
     answer:
-      "I follow a 50/50 payment structure for first month engagements. The first 50% is payable in advance before work begins, and the remaining 50% is due midway through the monthly service period. After that, the invoices would work on 100% advance engagements. Invoices are issued in USD, and payment dates and engagement terms are confirmed in the contractor agreement."
+      "Yes. I work remotely with international teams from Pakistan (UTC+5) with dedicated overlap for US, UK, and EU hours. Engagements operate under a straightforward independent contractor agreement with confidentiality and full IP assignment—no sponsorship required."
   },
   {
-    question: "Do I work with our existing engineering team and infrastructure?",
+    question: "Do you provide Form W-8BEN and standard agreements?",
     answer:
-      "Yes. I can integrate into your existing GitHub repositories, cloud environments, development workflows, and communication tools. I can collaborate with your developers, participate in technical discussions, and take ownership of defined engineering responsibilities."
+      "Yes. I provide a completed IRS Form W-8BEN for US companies, alongside mutual NDAs and clean intellectual property assignment so all architectures, models, and code remain entirely yours."
   },
   {
-    question: "Do I sign NDAs and transfer intellectual property ownership?",
+    question: "How do you integrate with an existing engineering team?",
     answer:
-      "Yes. I am open to signing appropriate non-disclosure agreements, confidentiality agreements, and intellectual property assignment agreements. Ownership of custom deliverables and any pre-existing components will be defined in the contractor agreement."
+      "Directly inside your current GitHub repositories, cloud accounts, Slack channels, and sprint cadence—complementing your product engineers rather than creating an external silo."
   },
   {
-    question: "How do I ensure AI systems are reliable in production?",
+    question: "What are your payment and notice terms?",
     answer:
-      "I focus on testing, monitoring, observability, error handling, and measurable evaluation. Depending on the application, this can include API monitoring, data validation, model evaluation, retrieval quality checks, logging, tracing, deployment safeguards, and performance monitoring. Reliability requirements are defined according to the actual use case."
+      "Fractional retainers run month-to-month in USD with clear notice terms, keeping commitments straightforward and flexible as your roadmap evolves."
   },
   {
-    question: "How do you approach security and data privacy?",
+    question: "How do you keep AI agents and custom models reliable in production?",
     answer:
-      "I follow security-conscious engineering practices, including appropriate access controls, secure credential handling, environment separation, and careful treatment of sensitive data. I work within the client's security policies and infrastructure requirements. Specific compliance obligations, such as HIPAA or SOC 2, must be established as part of the project scope rather than assumed."
+      "I treat AI systems with production SRE discipline: offline golden evaluation sets, retrieval precision checks, bounded tool and retry loops, OpenTelemetry tracing, and continuous latency and drift monitoring."
   }
 ];
 
@@ -146,25 +230,15 @@ const structuredData = {
       name: "Hamna Zahid",
       url: "https://hamnazahid.com",
       image: new URL(portrait.src, "https://hamnazahid.com").toString(),
-      jobTitle: "AI Infrastructure Engineer and Independent AI Contractor",
+      jobTitle: "Fractional AI Engineer",
       description:
-        "Independent AI engineering for production AI agents, retrieval systems, LLMOps, MLOps and cloud infrastructure.",
-      email: "mailto:ask.hamnazahid@gmail.com",
-      knowsAbout: [
-        "AI contracting",
-        "AI infrastructure engineering",
-        "Production AI agents",
-        "LLMOps",
-        "MLOps",
-        "Retrieval-augmented generation",
-        "Cloud machine learning",
-        "Data engineering"
-      ],
+        "Fractional AI Engineer partnering with teams to design, steward, and refine production AI agent fleets, custom models, and cloud infrastructure.",
+      email: <EmailButton />,
       sameAs: [
         "https://www.linkedin.com/in/hamnazd/",
         "https://www.instagram.com/hamnazd/",
         "https://www.youtube.com/@Hamnazd",
-        "https://twitter.com/hamnazahid"
+        "https://x.com/Hamnazd"
       ]
     },
     {
@@ -185,126 +259,272 @@ const structuredData = {
 export default function Home() {
   return (
     <main>
-      <ScrollEffects />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c")
         }}
       />
+
       <header className="topbar">
-        <a className="wordmark" href="#home">HZ<span>.</span></a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
+        <nav className="nav-group" aria-label="Primary navigation">
           <a href="#services">Services</a>
-          <a href="#experience">Experience</a>
-          <a href="/guides/ai-infrastructure-for-startups">AI Infra Guide</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
+          <a href="#philosophy">Philosophy</a>
+          <a href="#why-hamna">Standard</a>
         </nav>
-        <a className="nav-contact" href={calendlyUrl} target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={14}/></a>
+
+        <a className="wordmark" href="#home">
+          HAMNA ZAHID
+        </a>
+
+        <div className="nav-right">
+          <nav className="nav-group" aria-label="Secondary navigation">
+            <a href="#experience">Background</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+<EmailButton className="nav-btn nav-btn-solid" />
+          <a
+            className="nav-btn nav-btn-solid"
+            href={calendlyUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Book a 1:1 Meeting
+          </a>
+        </div>
       </header>
 
-      <section className="hero shell" id="home">
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="hero-lead">Hi there, I am</p>
-            <h1>Hamna<br/><em>Zahid.</em></h1>
-            <p className="hero-positioning">
-              Applied AI & Infrastructure Engineering Specialist
-            </p>
-            <div className="hero-actions">
-              <a className="text-link" href="#services">Explore services <ArrowDownRight size={16}/></a>
-              <a className="text-link subdued-link" href="#about">A little about me <ArrowDownRight size={16}/></a>
+      <section className="hero-band" id="home">
+        <div className="hero-split">
+          <div className="hero-media">
+            <div className="portrait-stage">
+              <Image
+                src={portrait}
+                alt="Portrait of Hamna Zahid, Fractional AI Engineer"
+                priority
+                sizes="(max-width: 980px) 100vw, 48vw"
+              />
             </div>
           </div>
-          <div className="hero-portrait">
-            <span className="hero-ring" aria-hidden="true" />
-            <Image
-              src={portrait}
-              alt="Portrait of Hamna Zahid"
-              priority
-              sizes="(max-width: 760px) 92vw, 480px"
-            />
+
+          <div className="hero-content">
+            <div className="dark-pill">
+              <span className="sage-mark">H</span>
+              <span>AI Operations</span>
+            </div>
+
+            <h1>
+              Fractional AI <em>Engineering</em>
+            </h1>
+            <p className="hero-subtitle">
+              Experienced in Agent Fleets, Custom Models &amp; Production Infrastructure
+            </p>
+
+            <ul className="hero-checks">
+              <li>
+                <Check size={15} />
+                <span>Deterministic multi-step AI agent fleets &amp; tool workflows</span>
+              </li>
+              <li>
+                <Check size={15} />
+                <span>Custom model serving, hybrid retrieval &amp; golden evaluations</span>
+              </li>
+              <li>
+                <Check size={15} />
+                <span>Embedded remote partnership across US, UK &amp; EU hours</span>
+              </li>
+            </ul>
+
+            <div className="hero-cta-row">
+              <a
+                className="btn-white"
+                href={calendlyUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                REQUEST A CONSULTATION
+              </a>
+              <a className="hero-anchor" href="#practice">
+                <span>Explore Services</span>
+                <ArrowDown size={14} />
+              </a>
+            </div>
+
+            <p className="hero-footnote">
+              Month-to-month fractional retainers · W-8BEN, NDA &amp; full IP assignment included.
+            </p>
           </div>
-        </div>
-        <div className="hero-bottom">
-          <span>BASED IN PAKISTAN · PKT (UTC+5) · REMOTE-FIRST · US/EU/UK HOURS</span>
-          <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
 
-      <section className="philosophy section shell" id="about">
-        <div className="section-label"> /ABOUT ME</div>
-        <div className="philosophy-content">
-          <h2>Understand the system.<br/><em>Inside & Out.</em></h2>
-          <div className="prose">
-            <p>I’m an AI Infrastructure Engineer specialized in platform engineering, production infrastructure & deployment, ML/LLMOps, inference and reliability engineering.  </p>
-            <p>With background in Data Science, I have spent last 4 years working with AI product development, agentic workflows, harness engineering, and fulfilling the gap between ML experimentation and production.</p>
-            <p>Right now, I’m going deeper into AI infrastructure, MLOps and LLMOps: building a stronger engineering foundation for reliable AI systems.</p>
+<section className="light-section" id="practice">
+        <div className="shell">
+          <div className="centered-header">
+            <div className="kicker-badge">
+              <span className="dark-mark">H</span>
+              <span>ENGAGEMENT PLANS</span>
+            </div>
+            <h2>
+              Three Ways to <em>Partner</em>
+            </h2>
+            <p>
+              Whether you need a production multi-agent fleet architected from
+              scratch, steady stewardship for live cloud agents, or a senior AI
+              engineer embedded inside your startup—choose the plan built for
+              your stage.
+            </p>
+            <a
+              className="btn-espresso"
+              href={calendlyUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              REQUEST A CONSULTATION
+            </a>
+          </div>
+
+          <div className="practice-table">
+            {services.map((item) => (
+              <article className="practice-col" key={item.title}>
+                <div className="practice-col-head">
+                  <div className="light-pill">
+                    <span className="sage-mark">H</span>
+                    <span>{item.badge}</span>
+                  </div>
+                  <p>{item.summary}</p>
+                </div>
+
+                <div className="practice-col-mid">
+                  <h3>{item.title}</h3>
+                  <span className="practice-cadence">{item.cadence}</span>
+                  <a
+                    className="btn-espresso-block"
+                    href={calendlyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {item.cta}
+                  </a>
+                </div>
+
+                <ul className="practice-col-list">
+                  {item.points.map((point) => (
+                    <li key={point}>
+                      <span className="check-circle" aria-hidden="true">
+                        <Check size={11} />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+<section className="light-section light-section-tinted" id="philosophy">
+        <div className="shell narrow-shell">
+          <div className="philosophy-split">
+            <div>
+              <div className="kicker-badge kicker-left">
+                <span className="dark-mark">H</span>
+                <span>PHILOSOPHY</span>
+              </div>
+              <h2>
+                Clarity first. <em>Complexity only when earned.</em>
+              </h2>
+            </div>
+
+            <div className="philosophy-prose">
+              <p>
+                Great AI infrastructure rarely feels loud. When architecture is
+                designed with taste and restraint, models behave predictably,
+                retrieval stays faithful to its source, and engineers spend their
+                time shipping product rather than tending to fragile pipelines.
+              </p>
+              <p>
+                With a background in Data Science and hands-on leadership across
+                data platforms, real-time model serving, and agentic systems, I
+                step in where experimentation ends and durable engineering
+                begins—giving lean teams senior ownership without the overhead.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="light-section" id="why-hamna">
+        <div className="shell">
+          <div className="centered-header">
+            <div className="kicker-badge">
+              <span className="dark-mark">H</span>
+              <span>ENGINEERING STANDARD</span>
+            </div>
+            <h2>
+              Why Teams Trust My <em>Systems Craft</em>
+            </h2>
+            <p>
+              Building production AI requires more than prompt tuning. It takes
+              sound software engineering, disciplined evaluation, and the
+              judgment to keep systems simple enough to operate reliably.
+            </p>
+          </div>
+
+          <div className="trust-grid">
+            {trustPillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <article className="trust-card" key={pillar.title}>
+                  <span className="trust-icon" aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.subtitle}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       
 
-      <section className="experience-section section" id="experience">
-        <div className="shell">
-          <div className="section-label">/EXPERIENCE</div>
-          <div className="section-heading-row">
-            <h2>Where I’ve<br/><em>contributed.</em></h2>
-            <p className="muted heading-aside">A practical path through Data Science and engineering to AI Infrastructure.</p>
+      <section className="light-section" id="experience">
+        <div className="shell narrow-shell">
+          <div className="section-split-head">
+            <div>
+              <div className="kicker-badge kicker-left">
+                <span className="dark-mark">H</span>
+                <span>BACKGROUND</span>
+              </div>
+              <h2>
+                Where I&apos;ve <em>Contributed</em>
+              </h2>
+            </div>
+            <p className="muted">
+              A steady progression from distributed data platforms and feature
+              stores to real-time model serving and production AI agent fleets.
+            </p>
           </div>
           <ExperienceList experiences={experience} />
         </div>
       </section>
-<section className="services-section section" id="services">
-        <div className="shell">
-          <div className="section-label">/ WHAT I MAINTAIN</div>
-          <div className="services-offer-grid">
-            <div className="offer-copy">
-              <h2>When consider<br/><em>hiring me?</em></h2>
-              <ul className="offer-list" data-reveal>
-                <li>You don’t know how to improve your LLM products systematically.</li>
-                <li>Your LLMs need to be cheaper or faster.</li>
-                <li>You are overwhelmed by tools &amp; frameworks.</li>
-                <li>You feel lost on what to prioritize and what experiments to run.</li>
-                <li>You need outside expertise to evaluate your needs and vet potential talent.</li>
-              </ul>
-            </div>
-            <aside className="retainer-panel">
-              <span>ONGOING ENGAGEMENT</span>
-              <p className="retainer-price"> Starting $3,000+</p>
-              <p className="retainer-period">per month</p>
-              <p className="retainer-note">Month-to-month · 30 days' notice</p>
-              <p className="retainer-boundary">Ongoing ownership of your existing production AI infrastructure. I monitor, maintain, troubleshoot, and improve reliability, cost, quality, deployments, upgrades, and documentation.</p>
-              <div className="retainer-actions">
-                <a className="retainer-button retainer-button-primary" href={calendlyUrl} target="_blank" rel="noreferrer">Book a meeting <ArrowUpRight size={14}/></a>
-                <a className="retainer-button retainer-button-secondary" href="mailto:ask.hamnazahid@gmail.com">Contact me: ask.hamnazahid@gmail.com <Mail size={14}/></a>
-              </div>
-            </aside>
-          </div>
 
-        </div>    
-      </section>
-      <section className="guide-promo section">
-        <div className="shell">
-          <div className="section-label">/ THE AI INFRA GUIDE</div>
-          <div className="guide-promo-grid">
+      <section className="light-section light-section-tinted" id="faq">
+        <div className="shell narrow-shell">
+          <div className="section-split-head">
             <div>
-              <h2>The production AI<br/><em>field guide.</em></h2>
-              <p>Architecture, LLM cost control, RAG, monitoring and hiring decisions for startup engineering teams.</p>
+              <div className="kicker-badge kicker-left">
+                <span className="dark-mark">H</span>
+                <span>WORKING TOGETHER</span>
+              </div>
+              <h2>
+                Questions, <em>Answered</em>
+              </h2>
             </div>
-            <a className="text-link" href="/guides/ai-infrastructure-for-startups">Explore the AI Infra Guide <ArrowUpRight size={15}/></a>
-          </div>
-        </div>
-      </section>
-      <section className="faq-section section" id="faq">
-        <div className="shell">
-          <div className="section-label">/ CONTRACTING FAQ</div>
-          <div className="section-heading-row">
-            <h2>Questions about<br/><em>working together.</em></h2>
-            <p className="muted heading-aside">Clear answers about international contractor engagements, onboarding and payments.</p>
+            <p className="muted">
+              Clear answers on fractional retainers, international contracting,
+              W-8BEN onboarding, and team collaboration.
+            </p>
           </div>
           <FAQList items={faqItems} />
         </div>
@@ -312,43 +532,102 @@ export default function Home() {
 
       <section className="closing" id="contact">
         <div className="closing-inner shell">
-          <div className="section-label"><span>06</span> / CONTACT</div>
-          <div className="closing-content">
-            <div className="contact-copy">
-              <h2>Having a hard<br/><em>problem to solve?</em></h2>
-              <p className="muted">I’m interested in thoughtful conversations, engineering opportunities and collaborations around data, cloud and AI infrastructure.</p>
-              <div className="contact-actions">
-                <a className="contact-button contact-button-primary" href={calendlyUrl} target="_blank" rel="noreferrer">Book a call<ArrowUpRight size={14}/></a>
-                <a className="contact-button contact-button-secondary" href="https://www.linkedin.com/in/hamnazd/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={14}/></a>
+          <div className="closing-split">
+            <div className="closing-copy">
+              <div className="dark-pill">
+                <span className="sage-mark">H</span>
+                <span>Let&apos;s Begin</span>
+              </div>
+              <h2>
+                Let&apos;s build something <em>worth relying on</em>
+              </h2>
+              <p>
+                Tell me where your AI systems stand today. Together we will bring
+                clarity, steadiness, and architectural confidence to your roadmap.
+              </p>
+              <div className="closing-actions">
+                <a
+                  className="btn-white"
+                  href={calendlyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  REQUEST A CONSULTATION
+                </a>
+                <a
+                  className="btn-dark-outline"
+                  href="https://www.linkedin.com/in/hamnazd/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  CONNECT ON LINKEDIN <ArrowUpRight size={14} />
+                </a>
               </div>
             </div>
+
             <aside className="engagement-panel" aria-label="Engagement details">
               <h3>ENGAGEMENT DETAILS</h3>
               <dl className="engagement-list">
                 <div>
-                  <dt>WORK TYPE</dt>
-                  <dd>Independent contracting · Consulting · Project-based</dd>
+                  <dt>FORMAT</dt>
+                  <dd>Fractional AI Engineer · Month-to-Month Retainer</dd>
                 </div>
                 <div>
-                  <dt>COLLABORATION</dt>
-                  <dd>Remote · Global teams · Async-friendly</dd>
+                  <dt>TIME ZONE &amp; COLLABORATION</dt>
+                  <dd>Based in Pakistan (UTC+5) · US, UK &amp; EU Overlap</dd>
                 </div>
                 <div>
-                  <dt>EMAIL</dt>
-                  <dd><a href="mailto:ask.hamnazahid@gmail.com">ask.hamnazahid@gmail.com <ArrowUpRight size={13}/></a></dd>
+                  <dt>CONTRACTING</dt>
+                  <dd>Independent Contractor · Form W-8BEN, NDA &amp; Full IP Assignment</dd>
+                </div>
+                <div>
+                  <dt>DIRECT EMAIL</dt>
+                  <dd>
+                    <EmailButton className="nav-btn nav-btn-solid" />
+                  </dd>
                 </div>
               </dl>
             </aside>
           </div>
+
           <footer>
-            <a className="wordmark" href="#home">HZ<span>.</span></a>
-            <span>© {new Date().getFullYear()} HAMNA ZAHID</span>
+            <a className="wordmark" href="#home">
+              HAMNA ZAHID
+            </a>
+            <span>© {new Date().getFullYear()} HAMNA ZAHID · ALL RIGHTS RESERVED</span>
             <div className="socials">
-              <a href="https://www.linkedin.com/in/hamnazd/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a>
-              <a href="https://www.instagram.com/hamnazd/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17}/></a>
-              <a href="https://www.youtube.com/@Hamnazd" target="_blank" rel="noreferrer" aria-label="Youtube"><Youtube size={17}/></a>
-              <a href="https://x.com/Hamnazd" target="_blank" rel="noreferrer" aria-label="Twitter"><Twitter size={17}/></a>
-              <a href="mailto:ask.hamnazahid@gmail.com" aria-label="Email"><Mail size={17}/></a>
+              <a
+                href="https://www.linkedin.com/in/hamnazd/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={16} />
+              </a>
+              <a
+                href="https://www.instagram.com/hamnazd/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+              >
+                <Instagram size={16} />
+              </a>
+              <a
+                href="https://www.youtube.com/@Hamnazd"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Youtube"
+              >
+                <Youtube size={16} />
+              </a>
+              <a
+                href="https://x.com/Hamnazd"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Twitter"
+              >
+                <Twitter size={16} />
+              </a>
             </div>
           </footer>
         </div>

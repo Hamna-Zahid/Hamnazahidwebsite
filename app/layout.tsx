@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hamna Zahid | AI Infrastructure Engineer",
+    default: "Hamna Zahid | Fractional AI Engineer",
     template: "%s | Hamna Zahid"
   },
   description:
-    "Hire Hamna Zahid, an independent AI contractor and AI infrastructure engineer for production AI agents, LLMOps, MLOps, RAG and cloud ML systems.",
+    "Fractional AI Engineer partnering with founders and engineering teams to architect, manage, and refine production AI agent fleets, custom models, and cloud infrastructure.",
   metadataBase: new URL("https://hamnazahid.com"),
   alternates: {
     canonical: "/"
@@ -16,18 +16,6 @@ export const metadata: Metadata = {
   verification: {
     google: "10ALDyzcFSB20CQ3HhOpA8Uktu8nQL70o9jHnuSHjpU"
   },
-  keywords: [
-    "Hamna Zahid",
-    "AI contractor",
-    "AI engineer for hire",
-    "AI consultant",
-    "AI infrastructure engineer",
-    "LLMOps consulting",
-    "MLOps consulting",
-    "production AI systems",
-    "AI agents",
-    "RAG systems"
-  ],
   authors: [{ name: "Hamna Zahid", url: "https://hamnazahid.com" }],
   creator: "Hamna Zahid",
   publisher: "Hamna Zahid",
@@ -36,9 +24,9 @@ export const metadata: Metadata = {
     follow: true
   },
   openGraph: {
-    title: "Hamna Zahid | AI Contractor & Infrastructure Engineer",
+    title: "Hamna Zahid | Fractional AI Engineer",
     description:
-      "Independent AI engineering for production agents, LLMOps, MLOps, RAG and cloud infrastructure.",
+      "Fractional AI engineering for teams building production AI agent fleets, custom models, and retrieval systems.",
     type: "website",
     url: "/",
     siteName: "Hamna Zahid",
@@ -48,20 +36,22 @@ export const metadata: Metadata = {
         url: portrait.src,
         width: portrait.width,
         height: portrait.height,
-        alt: "Hamna Zahid, AI infrastructure engineer"
+        alt: "Hamna Zahid, Fractional AI Engineer"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hamna Zahid | AI Contractor & Infrastructure Engineer",
+    title: "Hamna Zahid | Fractional AI Engineer",
     description:
-      "Independent AI engineering for production agents, LLMOps, MLOps, RAG and cloud infrastructure.",
+      "Fractional AI engineering for teams building production AI agent fleets, custom models, and retrieval systems.",
     images: [portrait.src]
   }
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>
